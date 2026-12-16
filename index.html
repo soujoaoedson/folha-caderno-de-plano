@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Folha para caderno de plano</title>
+<meta name="claude:search" content="Formulário de plano de aula em português, com os mesmos campos de uma folha de caderno de plano: instrutor, data, curso, carga horária, objetivo, conteúdos, procedimentos, recursos, avaliação e observações. A pessoa preenche e gera um PDF A4 no formato da folha, ou copia as respostas para enviar. Folha branca de caderno espiral sobre fundo azul.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#2350b8,#0d1a3d);--on:#fff;--paper:light-dark(#fff,#17223f);--ink:light-dark(#16213d,#eef2ff);--soft:light-dark(#55607c,#b3bedb);--line:light-dark(#16213d,#8594bd);--rule:light-dark(#a9bfee,#3c4f82);--hl:#ffd93b;--focus:light-dark(#fff6cc,#2b3761)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Rubik,Arial,sans-serif;overflow-x:clip}
+main{max-width:1180px;margin:auto;padding:clamp(20px,4vw,44px) 16px 32px}
+header{color:var(--on);margin-bottom:24px}
+h1{font-size:clamp(32px,5vw,46px);line-height:1.05;font-weight:600;margin:0 0 10px;text-wrap:balance}
+header p{margin:0;max-width:62ch}
+form{position:relative;background:var(--paper);border-radius:6px 14px 14px 6px;padding:clamp(18px,3vw,36px);padding-left:clamp(46px,6vw,76px);box-shadow:0 10px 0 #0003}
+form::before{content:"";position:absolute;left:clamp(12px,1.6vw,20px);top:20px;bottom:20px;width:16px;background:radial-gradient(circle at 8px 8px,var(--bg) 7px,#0000 7.5px) 0 0/16px 34px repeat-y}
+.grid{display:grid;border:1.5px solid var(--line)}
+.grid>div{display:flex;flex-direction:column;padding:12px;box-shadow:0 0 0 .75px var(--line)}
+.id{grid-template-columns:1.16fr 1fr}
+.plan{grid-template-columns:2410fr 2100fr 2835fr 1850fr 1850fr;margin:24px 0}
+label{font-weight:600;line-height:1.25;margin-bottom:6px}
+.plan label{min-height:2.5em}
+small{font-weight:400;font-size:14px;color:var(--soft);display:block}
+input,textarea{width:100%;font:inherit;color:inherit;background:none;border:0;border-bottom:1.5px solid var(--rule);border-radius:0;min-height:44px;padding:8px 4px}
+textarea{display:block;resize:none;overflow:hidden;line-height:28px;padding:0 4px}
+form textarea{background:repeating-linear-gradient(#0000 0 26.5px,var(--rule) 26.5px 28px);border:0}
+.plan textarea{flex:1;min-height:280px}
+#obs{min-height:84px}
+input:focus,textarea:focus{outline:3px solid var(--hl);outline-offset:1px;background-color:var(--focus)}
+.row{margin-top:20px}
+.end{position:sticky;bottom:0;background:var(--bg);color:var(--on);padding:16px 0;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+#msg{flex:1 1 260px;margin:0}
+button{font:500 16px/1.2 Rubik,Arial,sans-serif;min-height:48px;padding:10px 20px;border-radius:8px;border:1.5px solid #fff;background:none;color:#fff;cursor:pointer}
+button.go{background:var(--hl);border-color:var(--hl);color:#16213d}
+button:focus-visible,summary:focus-visible{outline:3px solid #fff;outline-offset:3px}
+details{color:var(--on);border-top:1.5px solid #fff5;padding-top:8px;margin-top:12px}
+summary{cursor:pointer;padding:12px 0;font-weight:500}
+details p{margin:0 0 10px;max-width:65ch}
+details textarea{background:var(--paper);color:var(--ink);border:0;border-radius:8px;padding:10px 12px;height:150px;overflow:auto;line-height:1.5;margin-bottom:12px}
+@media(max-width:900px){.plan{grid-template-columns:minmax(0,1fr)}.plan label{min-height:0}.plan textarea{min-height:112px}}
+@media(max-width:800px){#msg{flex-basis:100%}}
+@media(max-width:560px){.id{grid-template-columns:minmax(0,1fr)}.end{position:static}.end button{flex:1 1 auto}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>Folha para caderno de plano</h1>
+<p id="intro">Preencha os campos da folha. No final, toque em “Copiar respostas” e cole na conversa com quem te mandou este link.</p>
+</header>
+
+<form id="folha" autocomplete="off">
+  <div class="grid id">
+    <div><label for="instrutor">Instrutor(a)</label><input id="instrutor"></div>
+    <div><label for="data">Data</label><input id="data" type="date"></div>
+    <div><label for="curso">Curso</label><input id="curso"></div>
+    <div><label for="carga">Carga horária</label><input id="carga"></div>
+  </div>
+  <div class="grid plan">
+    <div><label for="objetivo">Objetivo geral</label><textarea id="objetivo"></textarea></div>
+    <div><label for="conteudos">Conteúdos ministrados</label><textarea id="conteudos"></textarea></div>
+    <div><label for="procedimentos">Procedimentos a serem tomados</label><textarea id="procedimentos"></textarea></div>
+    <div><label for="recursos">Recursos utilizados</label><textarea id="recursos"></textarea></div>
+    <div><label for="avaliacao">Avaliação</label><textarea id="avaliacao"></textarea></div>
+  </div>
+  <div class="row"><label for="assinatura">Ass. coordenação pedagógica <small>Opcional. Deixe em branco para assinar à mão no papel.</small></label><input id="assinatura"></div>
+  <div class="row"><label for="obs">Observações do instrutor(a) <small>Opcional.</small></label><textarea id="obs"></textarea></div>
+</form>
+
+<div class="end">
+  <p id="msg" role="status"></p>
+  <button type="button" id="desfazer" hidden>Desfazer</button>
+  <button type="button" id="limpar">Limpar</button>
+  <button type="button" id="copiar" class="go">Copiar respostas</button>
+  <button type="button" id="pdf" class="go" hidden>Exportar PDF</button>
+</div>
+
+<details id="colar" hidden>
+  <summary>Recebeu respostas copiadas? Cole aqui para gerar o PDF</summary>
+  <p>Cole a mensagem inteira. Ela preenche a folha acima, e depois é só exportar o PDF.</p>
+  <textarea id="texto" aria-label="Respostas copiadas"></textarea>
+  <button type="button" id="preencher">Preencher a folha</button>
+</details>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+/*PDF*/
+// Redesenha a folha original (A4, Arial 12, mesmas medidas de tabela) com as respostas.
+function montarPDF(v, JsPDF) {
+  const d = new JsPDF({unit: 'pt', format: 'a4'}), H = 841.89, M = 36, PAD = 5.4, LH = 1.15, L12 = 13.8, U = 6.674;
+  const extra = '€‚ƒ„…†‡ˆ‰Š‹ŒŽ‘’“”•–—˜™š›œžŸ';
+  const limpo = s => [...String(s || '').normalize('NFC').replace(/\r/g, '').replace(/\t/g, '  ').replace(/[→➔➜]/g, '->').replace(/[●▪■◦‣]/g, '•').replace(/[✓✔✅]/g, 'x').replace(/[‐‑−]/g, '-').replace(/[ -  ]/g, ' ')]
+    .filter(c => c === '\n' || (c >= ' ' && c <= '~') || (c >= ' ' && c <= 'ÿ') || extra.includes(c)).join('').trim();
+  const fonte = (tam, neg) => { d.setFont('helvetica', neg ? 'bold' : 'normal'); d.setFontSize(tam); };
+  const larg = (t, tam, neg) => { fonte(tam, neg); return d.getTextWidth(t); };
+  const quebra = (t, w, tam, neg) => { if (!t) return []; fonte(tam, neg); return d.splitTextToSize(t, w); };
+  const escreve = (t, x, y, tam, neg, opt) => { fonte(tam, neg); d.text(t, x, y, opt); };
+  // fundo branco e tinta preta gravados no arquivo, mesmo com o aparelho em modo escuro
+  const folhaBranca = () => { d.setFillColor(255, 255, 255); d.rect(0, 0, 595.28, H, 'F'); d.setDrawColor(0, 0, 0); d.setTextColor(0, 0, 0); d.setLineWidth(.5); };
+  folhaBranca();
+  d.setProperties({title: 'Folha para caderno de plano'});
+
+  // rótulo em negrito + linha com a resposta em cima
+  const campo = (rot, val, w, nU) => {
+    const lr = larg(rot, 12, true) + (nU > 40 ? 3.3 : 0), disp = w - lr, t = limpo(val).replace(/\n+/g, ' ');
+    let tam = 12; while (tam > 9 && larg(t, tam) > disp - 4) tam -= .5;
+    const linhas = quebra(t, disp - 4, tam); if (!linhas.length) linhas.push('');
+    const regua = Math.min(disp, Math.max(nU * U, ...linhas.map(l => larg(l, tam) + 4)));
+    return {n: linhas.length, desenha(x, y) {
+      escreve(rot, x, y, 12, true);
+      linhas.forEach((l, i) => { const b = y + i * L12; if (l) escreve(l, x + lr + 2, b, tam); d.line(x + lr, b + 2, x + lr + regua, b + 2); });
+    }};
+  };
+
+  // tabela de identificação
+  const X1 = 29.1, C1 = 288.8, C2 = 248.2; let y = Y0;
+  const p = v.data ? v.data.split('-').reverse().join('/') : '';
+  [[campo('INSTRUTOR(A):', v.instrutor, C1 - 2 * PAD, 26), campo('DATA:', p, C2 - 2 * PAD, 21), 2],
+   [campo('CURSO:', v.curso, C1 - 2 * PAD, 33), campo('CARGA HORÁRIA:', v.carga, C2 - 2 * PAD, 10), 1]].forEach(([a, b, vazias]) => {
+    const h = (Math.max(a.n, b.n) + vazias) * L12 + .5;
+    d.rect(X1, y, C1, h); d.rect(X1 + C1, y, C2, h);
+    a.desenha(X1 + PAD, y + L12 + 11.1); b.desenha(X1 + C1 + PAD, y + L12 + 11.1);
+    y += h;
+  });
+  y += GAP;
+
+  // tabela do plano
+  const X2 = 30.6, cols = [
+    ['OBJETIVO GERAL', v.objetivo, 120.5], ['CONTEÚDOS\nMINISTRADOS', v.conteudos, 99.25],
+    ['PROCEDIMENTOS A SEREM TOMADOS', v.procedimentos, 141.75], ['RECURSOS\nUTILIZADOS', v.recursos, 85.05], ['AVALIAÇÃO', v.avaliacao, 92.1]
+  ].map(([t, val, w]) => ({t, w, val: limpo(val)}));
+  const cabecalho = () => {
+    let x = X2;
+    for (const c of cols) {
+      d.rect(x, y, c.w, 46.2);
+      const ls = quebra(c.t, c.w - 2 * PAD + 1, 12, true);
+      ls.forEach((l, i) => escreve(l, x + c.w / 2, y + (46.2 - ls.length * L12) / 2 + i * L12 + 11.1, 12, true, {align: 'center'}));
+      x += c.w;
+    }
+    y += 46.2;
+  };
+  const ALT = 279.25;
+  const cabe = (tam, alt) => cols.every(c => quebra(c.val, c.w - 2 * PAD, tam).length * tam * LH + 4 <= alt
+    && c.val.split(/\s+/).every(s => s.length > 22 || larg(s, tam) <= c.w - 2 * PAD));
+  const opcao = [[12, ALT], [11.5, ALT], [11, ALT], [11, 460], [10.5, 460], [10, 460], [9.5, 460]].find(o => cabe(...o));
+  const tam = opcao ? opcao[0] : 9, lh = tam * LH;
+  const pilha = cols.map(c => quebra(c.val, c.w - 2 * PAD, tam));
+  cabecalho();
+  for (let primeira = true; primeira || pilha.some(l => l.length); primeira = false) {
+    if (!primeira) { d.addPage(); folhaBranca(); y = M; cabecalho(); }
+    const max = Math.floor((H - M - y - 4) / lh), maior = Math.min(max, Math.max(...pilha.map(l => l.length)));
+    const h = Math.max(primeira ? ALT : 0, maior * lh + 4);
+    let x = X2;
+    cols.forEach((c, i) => {
+      d.rect(x, y, c.w, h);
+      pilha[i].splice(0, max).forEach((l, k) => escreve(l, x + PAD, y + k * lh + tam * .925, tam));
+      x += c.w;
+    });
+    y += h;
+  }
+
+  // assinatura e observações
+  const espaco = h => { if (y + h > H - M) { d.addPage(); folhaBranca(); y = M; } };
+  const W = 523.28, LO = 20.7;
+  const ass = campo('ASS. COORDENAÇÃO PEDAGÓGICA:', v.assinatura, W, 45);
+  espaco(LO * 2 + ass.n * L12);
+  y += LO; ass.desenha(M, y + 11.1); y += LO + (ass.n - 1) * L12 + L12;
+  const obs = quebra(limpo(v.obs), W, 12); while (obs.length < 3) obs.push('');
+  espaco(L12 + LO * 3);
+  escreve('OBSERVAÇÕES DO INSTRUTOR (A):', M, y + 11.1, 12, true); y += L12;
+  for (const l of obs) { espaco(LO); if (l) escreve(l, M, y + 11.1, 12); d.line(M, y + 13.1, M + W, y + 13.1); y += LO; }
+  return d;
+}
+const Y0 = 50.5, GAP = 14;
+/*FIM*/
+</script>
+<script>
+{
+const $ = i => document.getElementById(i);
+const CAMPOS = [['instrutor', 'INSTRUTOR(A)'], ['data', 'DATA'], ['curso', 'CURSO'], ['carga', 'CARGA HORÁRIA'], ['objetivo', 'OBJETIVO GERAL'], ['conteudos', 'CONTEÚDOS MINISTRADOS'], ['procedimentos', 'PROCEDIMENTOS A SEREM TOMADOS'], ['recursos', 'RECURSOS UTILIZADOS'], ['avaliacao', 'AVALIAÇÃO'], ['assinatura', 'ASS. COORDENAÇÃO PEDAGÓGICA'], ['obs', 'OBSERVAÇÕES DO INSTRUTOR(A)']];
+const PRINCIPAIS = CAMPOS.slice(0, 9), CHAVE = 'folha-plano-v1';
+const ler = () => Object.fromEntries(CAMPOS.map(([i]) => [i, $(i).value]));
+const guardar = () => { try { localStorage.setItem(CHAVE, JSON.stringify(ler())); } catch {} };
+const crescer = e => { if (e.tagName === 'TEXTAREA') { e.style.height = 'auto'; e.style.height = Math.ceil(e.scrollHeight / 28) * 28 + 'px'; } };
+const contar = () => { const n = PRINCIPAIS.filter(([i]) => $(i).value.trim()).length; $('msg').textContent = n === 9 ? 'Tudo preenchido.' : n + ' de 9 campos preenchidos.'; };
+const por = v => { for (const [i] of CAMPOS) { $(i).value = v?.[i] ?? ''; crescer($(i)); } contar(); };
+const dizer = t => { $('msg').textContent = t; };
+const vazios = () => { const f = PRINCIPAIS.filter(([i]) => !$(i).value.trim()).map(([, r]) => r.toLowerCase()); return f.length ? ' Ficou em branco: ' + f.join(', ') + '.' : ''; };
+
+let antes = null, baixar = null;
+const trocar = (v, t) => { antes = ler(); por(v); guardar(); $('desfazer').hidden = false; dizer(t); };
+$('folha').addEventListener('input', e => { crescer(e.target); $('desfazer').hidden = true; contar(); guardar(); });
+$('folha').addEventListener('submit', e => e.preventDefault());
+addEventListener('resize', () => CAMPOS.forEach(([i]) => crescer($(i))));
+$('limpar').onclick = () => trocar({}, 'Folha limpa.');
+$('desfazer').onclick = () => { por(antes); guardar(); $('desfazer').hidden = true; dizer('Respostas de volta.'); };
+
+const emTexto = () => 'FOLHA PARA CADERNO DE PLANO\n\n' + CAMPOS.map(([i, r]) => '▶ ' + r + '\n' + (i === 'data' ? $(i).value.split('-').reverse().join('/') : $(i).value.trim())).join('\n\n');
+const deTexto = t => {
+  const v = {}; let k = null;
+  for (const l of t.normalize('NFC').split(/\r?\n/)) {
+    const m = l.match(/▶️?\s*(.+?)\s*$/), c = m && CAMPOS.find(([, r]) => r === m[1]);
+    if (c) { k = c[0]; v[k] = []; } else if (k) v[k].push(l);
+  }
+  for (const i in v) v[i] = v[i].join('\n').trim();
+  if (v.data) { const m = v.data.match(/(\d{2})\/(\d{2})\/(\d{4})/); v.data = m ? m[3] + '-' + m[2] + '-' + m[1] : ''; }
+  return k ? v : null;
+};
+$('copiar').onclick = async () => {
+  const t = emTexto();
+  try { await navigator.clipboard.writeText(t); dizer('Respostas copiadas. Agora cole na conversa.' + vazios()); }
+  catch { $('colar').hidden = false; $('colar').open = true; $('texto').value = t; $('texto').focus(); $('texto').select(); dizer('Não deu para copiar sozinho. O texto está selecionado abaixo: copie e envie.'); }
+};
+$('preencher').onclick = () => {
+  const v = deTexto($('texto').value);
+  if (!v) return dizer('Não achei respostas nesse texto. Cole a mensagem inteira, com as setas ▶.');
+  trocar(v, 'Folha preenchida com as respostas coladas.'); $('texto').value = '';
+  $('folha').scrollIntoView();
+};
+
+const nome = v => ['Plano', v.curso, v.data].map(s => (s || '').replace(/[\\/:*?"<>|\n]+/g, ' ').trim().slice(0, 60)).filter(Boolean).join(' - ') + '.pdf';
+$('pdf').onclick = async () => {
+  if (!self.jspdf) return dizer('O gerador de PDF não carregou. Confira a internet e recarregue a página; suas respostas ficam salvas.');
+  const falta = vazios();
+  try {
+    const v = ler(); await baixar(nome(v), montarPDF(v, jspdf.jsPDF).output('blob'));
+    dizer('PDF exportado. Procure em Downloads ou Arquivos.' + falta);
+  } catch (e) {
+    dizer(e?.code === 'declined' ? 'Download cancelado.' : 'Não deu para baixar aqui. Use “Copiar respostas” e envie o texto.');
+  }
+};
+const ligarPDF = f => {
+  baixar = f; $('pdf').hidden = false; $('colar').hidden = false; $('copiar').classList.remove('go');
+  $('intro').textContent = 'Preencha os campos da folha. No final, toque em “Exportar PDF” para baixar a folha com as respostas.';
+};
+if (self.claude?.use) claude.use('downloads').then(d => d && ligarPDF((filename, data) => d.save({filename, data})), () => {});
+else if (self === top) { ligarPDF((n, b) => { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = n; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 60000); }); $("copiar").hidden = $("colar").hidden = true; }
+
+const iniciar = s => { let v = s?.v; if (!v) try { v = JSON.parse(localStorage.getItem(CHAVE)); } catch {} por(v); };
+const hot = self.claude?.hot;
+hot?.snapshot?.(() => ({v: ler()}));
+hot?.ready ? hot.ready(iniciar) : iniciar(hot?.data);
+}
+</script>
+</body>
+</html>
